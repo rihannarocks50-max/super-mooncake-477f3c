@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Urban Fashion Store</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#f5f5f5;color:#111}
+
+/* HEADER */
+header{
+  background:#111;
+  color:#fff;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+}
+header h1{
+  margin:0;
+  font-size:24px;
+  letter-spacing:2px;
+}
+
+/* USER MENU */
+.user-menu{
+  position:relative;
+}
+.user-menu-btn{
+  background:none;
+  border:1px solid #444;
+  color:#fff;
+  padding:6px 10px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.user-menu-btn span.icon{font-size:16px}
+.user-dropdown{
+  position:absolute;
+  right:0;
+  top:110%;
+  background:#fff;
+  color:#111;
+  border-radius:8px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  min-width:190px;
+  display:none;
+  z-index:1200;
+}
+.user-dropdown.visible{display:block}
+.user-dropdown-header{
+  padding:10px 12px;
+  border-bottom:1px solid #eee;
+  font-size:13px;
+  font-weight:bold;
+}
+.user-dropdown ul{list-style:none;margin:0;padding:5px 0}
+.user-dropdown li{
+  padding:8px 12px;
+  font-size:13px;
+  cursor:pointer;
+}
+.user-dropdown li:hover{background:#f2f2f2}
+
+/* AUTH FULL PAGE */
+#authScreen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1500;
+  overflow:hidden;
+}
+.auth-bg{
+  position:absolute;
+  inset:0;
+  background:url('https://media.vogue.co.uk/photos/5e31584f71852d00086ffd48/master/pass/001-Street-Style-Menswear-Jan-2020-Vogue-credit-Jonathan-Daniel-Pryce.jpg') center/cover no-repeat;
+  transform:scale(1);
+  transition:transform 0.6s ease;
+}
+#authScreen:hover .auth-bg{
+  transform:scale(1.05);
+}
+.auth-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right,rgba(0,0,0,0.7),rgba(0,0,0,0.3));
+}
+.auth-center{
+  position:relative;
+  z-index:10;
+  margin-top:60px;
+  margin-bottom:40px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+.auth-box{
+  background:rgba(15,15,15,0.9);
+  color:#fff;
+  padding:25px 25px 18px;
+  border-radius:10px;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.7);
+}
+.auth-box h2{text-align:center;margin-top:0;font-size:20px;letter-spacing:1px}
+.auth-box p.sub{font-size:13px;opacity:0.85;margin-bottom:12px;text-align:center}
+.auth-box button{width:100%;margin-top:8px;border-radius:4px}
+.auth-box input{width:100%;padding:8px;margin:5px 0;border-radius:4px;border:1px solid #555;background:#111;color:#fff;font-size:13px}
+.auth-status{font-size:13px;margin-top:8px;min-height:18px;text-align:center;color:#f5c16c}
+.auth-links{font-size:12px;margin-top:8px;text-align:center}
+.auth-links span{cursor:pointer;text-decoration:underline}
+.auth-remember{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  margin-top:4px;
+}
+.auth-remember label{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+
+/* REGISTER PAGE INSIDE AUTH */
+#registerForm{display:none}
+
+/* AUTH FOOTER (BOTTOM) */
+.auth-footer{
+  position:relative;
+  z-index:10;
+  width:100%;
+  padding:15px 30px 20px;
+  background:rgba(0,0,0,0.8);
+  color:#eee;
+  font-size:12px;
+}
+.auth-footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+}
+.auth-footer-section h4{margin:0 0 6px;font-size:13px}
+.auth-footer-links a{
+  display:block;
+  color:#ddd;
+  text-decoration:none;
+  margin:2px 0;
+  cursor:pointer;
+}
+.auth-footer-links a:hover{text-decoration:underline}
+
+/* MAIN LAYOUT */
+.layout{
+  display:grid;
+  grid-template-columns:1fr 300px;
+  min-height:calc(100vh - 160px);
+}
+.container{padding:20px}
+#cart{
+  background:#fff;
+  padding:15px;
+  overflow:auto;
+  border-left:1px solid #ddd;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+.card{
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  padding:15px;
+  text-align:center;
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.card h3{margin:10px 0 5px;font-size:16px}
+.card p{margin:4px 0;font-size:14px;color:#444}
+button{
+  padding:10px;
+  background:#111;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  margin-top:10px;
+  width:100%;
+  border-radius:4px;
+  font-size:14px;
+}
+button:disabled{background:#777;cursor:not-allowed}
+input,select,textarea{
+  width:100%;
+  padding:8px;
+  margin:5px 0;
+  border-radius:4px;
+  border:1px solid #ccc;
+  font-size:13px;
+}
+
+/* search + filters */
+.controls{display:flex;flex-direction:column;gap:10px;margin-bottom:15px}
+.controls-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.controls input{flex:1 1 220px}
+.filters{display:flex;flex-wrap:wrap;gap:5px}
+.filters button{
+  width:auto;
+  padding:6px 10px;
+  font-size:13px;
+  background:#ddd;
+  color:#111;
+}
+.filters button.active{background:#333;color:#fff}
+
+/* hero text */
+.hero-text{
+  text-align:center;
+  margin-bottom:15px;
+  font-size:14px;
+  color:#555;
+}
+
+/* MODAL */
+#modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:1000;
+}
+.modal-box{
+  background:#fff;
+  margin:5% auto;
+  padding:20px;
+  width:90%;
+  max-width:750px;
+  max-height:80vh;
+  overflow-y:auto;
+  border-radius:10px;
+  position:relative;
+  animation:fadeIn .2s ease-out;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+  position:absolute;
+  top:8px;
+  right:12px;
+  background:none;
+  border:none;
+  font-size:22px;
+  color:#666;
+  cursor:pointer;
+  line-height:1;
+}
+.close-btn:hover{color:#000;}
+
+/* CART LIST */
+#cartItems{list-style:none;padding-left:0;margin:0 0 10px}
+#cartItems li{
+  margin-bottom:8px;
+  font-size:14px;
+  border-bottom:1px solid #eee;
+  padding-bottom:5px;
+  display:flex;
+  justify-content:space-between;
+  gap:5px;
+}
+.cart-main{flex:1}
+.cart-meta{font-size:12px;color:#555}
+.cart-remove{
+  background:#b00;
+  width:auto;
+  padding:4px 8px;
+  font-size:12px;
+}
+
+/* PAYMENT UI */
+.checkout-layout{
+  display:grid;
+  grid-template-columns:2fr 1.4fr;
+  gap:20px;
+}
+@media(max-width:800px){
+  .checkout-layout{
+    grid-template-columns:1fr;
+  }
+}
+.checkout-section{
+  border:1px solid #eee;
+  border-radius:10px;
+  padding:15px;
+}
+.checkout-section h3{
+  margin-top:0;
+  font-size:16px;
+}
+.payment-methods{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.payment-option{
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:8px 10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+}
+.payment-option input{width:auto;margin:0}
+.payment-option span.icon{
+  font-size:18px;
+}
+.payment-option span.label{
+  font-size:14px;
+  font-weight:500;
+}
+.payment-card-fields{
+  margin-top:10px;
+  padding:10px;
+  border-radius:8px;
+  background:#f7f7f7;
+  border:1px solid #ddd;
+}
+.payment-card-row{
+  display:flex;
+  gap:10px;
+}
+.payment-card-row > div{flex:1}
+.payment-card-fields small{
+  font-size:11px;
+  color:#777;
+}
+
+/* ORDER SUMMARY */
+.order-summary-list{
+  list-style:none;
+  padding-left:0;
+  margin:0 0 10px;
+  font-size:13px;
+}
+.order-summary-list li{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:4px;
+}
+.order-summary-total{
+  border-top:1px solid #ddd;
+  padding-top:6px;
+  margin-top:6px;
+  font-weight:bold;
+}
+
+/* ORDER STATUS BAR */
+.order-status-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  margin:6px 0 4px;
+  flex-wrap:wrap;
+}
+.order-step{
+  padding:4px 8px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  color:#666;
+}
+.order-step.active{
+  background:#111;
+  color:#fff;
+  border-color:#111;
+}
+
+/* MAIN FOOTER */
+footer{
+  background:#111;
+  color:#eee;
+  padding:20px;
+  font-size:13px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  margin-bottom:10px;
+}
+.footer-section h4{margin:0 0 8px;font-size:14px}
+.footer-links a{
+  display:block;
+  color:#ccc;
+  text-decoration:none;
+  margin:3px 0;
+  cursor:pointer;
+}
+.footer-links a:hover{text-decoration:underline}
+.social-icons{
+  display:flex;
+  gap:8px;
+  margin-top:5px;
+}
+.social-icon{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:#222;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  cursor:pointer;
+}
+.social-icon:hover{background:#444}
+.footer-bottom{
+  border-top:1px solid #333;
+  padding-top:8px;
+  text-align:center;
+  color:#777;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .layout{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto;
+  }
+  #cart{
+    height:auto;
+    border-left:none;
+    border-top:1px solid #ddd;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>URBAN FASHION STORE</h1>
+  <div class="user-menu">
+    <button class="user-menu-btn" id="userMenuBtn" onclick="toggleUserMenu(event)">
+      <span class="icon">👤</span>
+      <span id="userMenuLabel">Guest</span>
+    </button>
+    <div class="user-dropdown" id="userDropdown">
+      <div class="user-dropdown-header" id="userDropdownHeader">Guest</div>
+      <ul>
+        <li onclick="openProfile()">My Profile</li>
+        <li onclick="openOrders()">My Orders</li>
+        <li onclick="openNotifications()">Notifications</li>
+        <li onclick="openAuthFromMenu()">Login / Register</li>
+        <li onclick="logoutUser()">Logout</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- AUTH FULL PAGE FIRST -->
+<div id="authScreen">
+  <div class="auth-bg"></div>
+  <div class="auth-overlay"></div>
+
+  <div class="auth-center">
+    <div class="auth-box">
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <h2>Welcome Back</h2>
+        <p class="sub">Sign in to shop. Guests can only browse products.</p>
+        <input id="loginIdentifier" placeholder="Username or Email">
+        <input id="loginPassword" type="password" placeholder="Password">
+        <div class="auth-remember">
+          <label><input type="checkbox" id="rememberLogin"> Remember me</label>
+        </div>
+        <button onclick="loginUser()">Login</button>
+        <button style="background:#444" onclick="continueAsGuest()">Continue as Guest (View Only)</button>
+        <div class="auth-links">
+          <span onclick="showForgot()">Forgot username or password?</span><br>
+          <span onclick="showRegister()">New here? Create an account</span>
+        </div>
+        <div class="auth-status" id="authStatus"></div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm">
+        <h2>Create Account</h2>
+        <p class="sub">Fill in your details to register.</p>
+        <input id="regUsername" placeholder="Username">
+        <input id="regEmail" placeholder="Email address">
+        <input id="regPhone" placeholder="Phone number">
+        <input id="regPassword" type="password" placeholder="Password">
+        <input id="regPassword2" type="password" placeholder="Confirm password">
+        <button onclick="startRegistration()">Register</button>
+        <div class="auth-links">
+          <span onclick="showLogin()">Back to login</span>
+        </div>
+        <div class="auth-status" id="regStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH FOOTER -->
+  <div class="auth-footer">
+    <div class="auth-footer-grid">
+      <div class="auth-footer-section">
+        <h4>Help & Info</h4>
+        <div class="auth-footer-links">
+          <a onclick="openFooterPage('faq')">FAQ</a>
+          <a onclick="openFooterPage('returns')">Returns & Exchanges</a>
+          <a onclick="openFooterPage('shipping')">Shipping Information</a>
+        </div>
+      </div>
+      <div class="auth-footer-section">
+        <h4>Company & Legal</h4>
+        <div class="auth-footer-links">
+          <a onclick="openFooterPage('company')">Company Info</a>
+          <a onclick="openFooterPage('privacy')">Privacy Policy</a>
+          <a onclick="openFooterPage('terms')">Terms & Conditions</a>
+          <a onclick="openFooterPage('cookies')">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layout" id="mainLayout" style="display:none;">
+  <div class="container">
+    <div class="controls">
+      <div class="controls-top">
+        <input id="searchInput" placeholder="Search products or shoes..." oninput="applyFilters()">
+      </div>
+      <div class="filters">
+        <button data-cat="all" class="active" onclick="setCategory('all',this)">All</button>
+        <button data-cat="shirts" onclick="setCategory('shirts',this)">Shirts</button>
+        <button data-cat="jeans" onclick="setCategory('jeans',this)">Jeans</button>
+        <button data-cat="jackets" onclick="setCategory('jackets',this)">Jackets</button>
+        <button data-cat="shoes" onclick="setCategory('shoes',this)">Shoes</button>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      Discover curated streetwear and modern essentials from Urban Fashion Store—founded by two friends with a shared vision for bold, everyday style.
+    </div>
+
+    <div id="products" class="products"></div>
+  </div>
+
+  <div id="cart">
+    <h3>Cart</h3>
+    <ul id="cartItems"></ul>
+    <p>Total £<span id="total">0</span></p>
+    <button onclick="openCartModal()">View Cart / Checkout</button>
+  </div>
+</div>
+
+<!-- MAIN MODAL -->
+<div id="modal"><div class="modal-box" id="modalContent"></div></div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <div class="footer-links">
+        <span>Email: support@urbanfashion.com</span>
+        <span>Phone: +44 20 1234 5678</span>
+        <span>Mon–Fri: 9:00–18:00</span>
+      </div>
+      <div class="social-icons">
+        <div class="social-icon">f</div>
+        <div class="social-icon">𝕏</div>
+        <div class="social-icon">📸</div>
+        <div class="social-icon">▶</div>
+        <div class="social-icon">🎧</div>
+        <div class="social-icon">🎵</div>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Help & Info</h4>
+      <div class="footer-links">
+        <a onclick="openFooterPage('faq')">FAQ</a>
+        <a onclick="openFooterPage('returns')">Returns & Exchanges</a>
+        <a onclick="openFooterPage('shipping')">Shipping Information</a>
+        <a onclick="openFooterPage('company')">Company Info</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Legal</h4>
+      <div class="footer-links">
+        <a onclick="openFooterPage('privacy')">Privacy Policy</a>
+        <a onclick="openFooterPage('terms')">Terms & Conditions</a>
+        <a onclick="openFooterPage('cookies')">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Urban Fashion Store. All rights reserved.
+  </div>
+</footer>
+
+<script>
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modalContent');
+const authScreen = document.getElementById('authScreen');
+const mainLayout = document.getElementById('mainLayout');
+
+let users = JSON.parse(localStorage.getItem('users')) || [];
+let currentUser = localStorage.getItem('currentUser') || null;
+let cart = [];
+let guestMode = false;
+
+let searchTerm = '';
+let activeCategory = 'all';
+
+const productCategories = ['shirts','shirts','shirts','jeans','jackets'];
+
+const products = [
+{
+name:'Cotton T-Shirt',
+price:20,
+desc:'Soft breathable cotton t-shirt',
+sizes:['S','M','L','XL','XXL'],
+colors:['White','Black'],
+images:{
+White:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab',
+Black:'https://images.podos.io/svpvhst6zr2bg6zhfidr6yfqgphgnnbgy1efhdtmoynsfdqg.png.webp?w=1080'
+}
+},
+{
+name:'Oversized T-Shirt',
+price:25,
+desc:'Loose streetwear fit',
+sizes:['S','M','L','XL'],
+colors:['Grey','Beige'],
+images:{
+Grey:'https://martinvalen.com/30223-mv_large_default/streetwear-washed-gray-oversized-t-shirt.jpg',
+Beige:'https://m.media-amazon.com/images/I/31tfI3k+sLL._SL500_.jpg'
+}
+},
+{
+name:'Formal Shirt',
+price:35,
+desc:'Slim fit formal shirt',
+sizes:['S','M','L','XL'],
+colors:['White','Blue','Black'],
+images:{
+White:'https://coconut-residence.com/cdn/shop/files/BUTTON_DOWN_SHIRT_PIN_POINT_WHITE_100__COTTON_FRONT.webp',
+Blue:'https://framerusercontent.com/images/JmMsSmEU7HKyK4iLe0s85d83fDI.jpg',
+Black:'https://image.celine.com/75852eb139ef149/original/RC0BW0Y81-38NO_1_SPR26_M_V1.jpg'
+}
+},
+{
+name:'Denim Jeans',
+price:50,
+desc:'Classic denim jeans',
+sizes:['30','32','34'],
+colors:['Blue','Black'],
+images:{
+Blue:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246',
+Black:'https://image.celine.com/6778fd8754b1ff03/original/RP05N932F-GHX3_1_SPR26_M_V1.jpg'
+}
+},
+{
+name:'Leather Jacket',
+price:120,
+desc:'Premium leather jacket',
+sizes:['M','L'],
+colors:['Black','Brown'],
+images:{
+Black:'https://cdn-images.farfetch-contents.com/34/10/25/47/34102547_65078772_1000.jpg',
+Brown:'https://image.celine.com/36abc3e902c680e/original/RV14D599E-19CO_1_SPR26_M_V1.jpg'
+}
+}
+];
+
+const shoes = [
+{
+brand:'Nike',
+img:'https://media.gq.com/photos/60d21930430ae505071c3806/16:9/w_1920,c_limit/SNEAKER_GUIDE_OPENER.jpg',
+items:[
+{name:'Air Force 1',price:110,img:'https://img01.ztat.net/article/spp-media-p1/54ebff14c74f4e55a760de6f09436896/99693223863b4d87871e6aada1547495.jpg?imwidth=1800&filter=packshot',sizes:['US7/UK6','US8/UK7','US9/UK8']},
+{name:'Air Max',price:130,img:'https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/cbb223a7-0ff4-4390-8c43-53c29fd18e56/NIKE+AIR+MAX+PLUS.png',sizes:['US7/UK6','US8/UK7']}
+]
+},
+{
+brand:'Adidas',
+img:'https://media.gq.com/photos/60d21930430ae505071c3806/16:9/w_1920,c_limit/SNEAKER_GUIDE_OPENER.jpg',
+items:[
+{name:'Campus 00s',price:95,img:'https://i.ebayimg.com/images/g/-qAAAOSw5MllG8gS/s-l1200.jpg',sizes:['US7/UK6','US8/UK7']}
+]
+},
+{
+brand:'Vans',
+img:'https://media.gq.com/photos/60d21930430ae505071c3806/16:9/w_1920,c_limit/SNEAKER_GUIDE_OPENER.jpg',
+items:[
+{name:'Old Skool',price:80,img:'https://static.ftshp.digital/img/p/1/0/9/5/4/5/1/1095451-full_product.jpg',sizes:['US7/UK6','US8/UK7']}
+]
+},
+{
+brand:'Asics',
+img:'https://media.gq.com/photos/60d21930430ae505071c3806/16:9/w_1920,c_limit/SNEAKER_GUIDE_OPENER.jpg',
+items:[
+{name:'GEL-NYC',price:140,img:'https://i.ebayimg.com/images/g/crAAAOSwHHpmJ3Ps/s-l1200.jpg',sizes:['US7/UK6','US8/UK7']}
+]
+}
+];
+
+const detailedDescriptions = {
+  "Cotton T-Shirt": `
+    A premium 100% cotton T‑shirt designed for everyday comfort.
+    Features a breathable weave, reinforced stitching, and a modern tailored fit.
+    Ideal for layering or wearing solo in warm weather.
+  `,
+  "Oversized T-Shirt": `
+    A relaxed-fit streetwear essential with a dropped-shoulder silhouette.
+    Made from soft, durable fabric that keeps its shape.
+    Perfect for casual outfits, layering, and modern urban styling.
+  `,
+  "Formal Shirt": `
+    A slim‑fit formal shirt crafted from smooth, lightweight fabric.
+    Designed with a structured collar, clean lines, and wrinkle‑resistant material.
+    Suitable for office wear, events, and smart casual looks.
+  `,
+  "Denim Jeans": `
+    Classic straight‑cut denim jeans built from durable, mid‑weight denim.
+    Offers a comfortable fit with reinforced seams and a timeless silhouette.
+    Perfect for everyday wear and pairs well with any top.
+  `,
+  "Leather Jacket": `
+    A premium faux‑leather jacket with a sleek modern cut.
+    Features a soft inner lining, metal zippers, and a structured fit.
+    Ideal for streetwear, night outings, and year‑round layering.
+  `
+};
+
+/* ORDERS + NOTIFICATIONS STORAGE */
+function ordersKey(user){return 'orders_'+user;}
+function notificationsKey(user){return 'notifications_'+user;}
+
+function getOrdersForUser(user){
+  if(!user) return [];
+  const raw = localStorage.getItem(ordersKey(user));
+  return raw ? JSON.parse(raw) : [];
+}
+function saveOrdersForUser(user,orders){
+  if(!user) return;
+  localStorage.setItem(ordersKey(user),JSON.stringify(orders));
+}
+function getNotificationsForUser(user){
+  if(!user) return [];
+  const raw = localStorage.getItem(notificationsKey(user));
+  return raw ? JSON.parse(raw) : [];
+}
+function saveNotificationsForUser(user,notes){
+  if(!user) return;
+  localStorage.setItem(notificationsKey(user),JSON.stringify(notes));
+}
+function addNotification(user,message){
+  if(!user) return;
+  const notes = getNotificationsForUser(user);
+  notes.unshift({
+    message,
+    time:new Date().toLocaleString()
+  });
+  saveNotificationsForUser(user,notes);
+}
+
+/* USER UI */
+function updateUserUI(){
+  const label = document.getElementById('userMenuLabel');
+  const header = document.getElementById('userDropdownHeader');
+  const authItem = document.querySelector('#userDropdown li:nth-child(4)');
+  if(currentUser){
+    label.textContent = currentUser;
+    header.textContent = currentUser;
+    authItem.textContent = 'Switch account';
+  }else{
+    label.textContent = 'Guest';
+    header.textContent = 'Guest';
+    authItem.textContent = 'Login / Register';
+  }
+}
+
+function toggleUserMenu(e){
+  e.stopPropagation();
+  document.getElementById('userDropdown').classList.toggle('visible');
+}
+window.addEventListener('click',()=> {
+  document.getElementById('userDropdown').classList.remove('visible');
+});
+function openAuthFromMenu(){
+  authScreen.style.display='flex';
+  mainLayout.style.display='none';
+  showLogin();
+}
+
+/* AUTH FLOW */
+function showRegister(){
+  document.getElementById('loginForm').style.display='none';
+  document.getElementById('registerForm').style.display='block';
+  document.getElementById('authStatus').innerText='';
+}
+function showLogin(){
+  document.getElementById('registerForm').style.display='none';
+  document.getElementById('loginForm').style.display='block';
+  document.getElementById('regStatus').innerText='';
+}
+
+function showForgot(){
+  modal.style.display='block';
+  modalContent.innerHTML=`
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>Recover Account</h2>
+    <p style="font-size:13px;color:#444;">Enter your email address. If it matches an account, we will show your username and let you reset your password.</p>
+    <input id="forgotEmail" placeholder="Email address">
+    <button onclick="handleForgot()">Continue</button>
+  `;
+}
+function handleForgot(){
+  const email = document.getElementById('forgotEmail').value.trim();
+  if(!email){alert('Please enter your email.');return;}
+  const user = users.find(u=>u.email===email);
+  if(!user){
+    alert('No account found with that email.');
+    return;
+  }
+  modalContent.innerHTML=`
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>Account Found</h2>
+    <p style="font-size:13px;color:#444;">Username: <strong>${user.u}</strong></p>
+    <p style="font-size:13px;color:#444;">Set a new password for this account.</p>
+    <input id="newForgotPassword" type="password" placeholder="New password">
+    <input id="newForgotPassword2" type="password" placeholder="Confirm new password">
+    <button onclick="saveForgotPassword('${user.u}')">Save New Password</button>
+  `;
+}
+function saveForgotPassword(username){
+  const p1 = document.getElementById('newForgotPassword').value.trim();
+  const p2 = document.getElementById('newForgotPassword2').value.trim();
+  if(!p1 || !p2){alert('Please fill in both password fields.');return;}
+  if(p1!==p2){alert('Passwords do not match.');return;}
+  const user = users.find(u=>u.u===username);
+  if(!user){alert('User not found.');return;}
+  user.p = p1;
+  localStorage.setItem('users',JSON.stringify(users));
+  alert('Password updated. You can now log in with your username "'+username+'".');
+  closeModal();
+}
+
+function continueAsGuest(){
+  guestMode = true;
+  currentUser = null;
+  localStorage.removeItem('currentUser');
+  authScreen.style.display='none';
+  mainLayout.style.display='grid';
+  updateUserUI();
+  render();
+}
+
+function startRegistration(){
+  const u = regUsername.value.trim();
+  const email = regEmail.value.trim();
+  const phone = regPhone.value.trim();
+  const p1 = regPassword.value.trim();
+  const p2 = regPassword2.value.trim();
+  if(!u || !email || !phone || !p1 || !p2){
+    regStatus.innerText='Please fill in all fields.';
+    return;
+  }
+  if(p1!==p2){
+    regStatus.innerText='Passwords do not match.';
+    return;
+  }
+  if(users.find(x=>x.u===u)){
+    regStatus.innerText='Username already exists.';
+    return;
+  }
+  if(users.find(x=>x.email===email)){
+    regStatus.innerText='Email already registered.';
+    return;
+  }
+  users.push({u,p:p1,email,phone});
+  localStorage.setItem('users',JSON.stringify(users));
+  currentUser = u;
+  guestMode = false;
+  localStorage.setItem('currentUser',currentUser);
+  localStorage.setItem('rememberIdentifier',email);
+  regStatus.innerText='Account created. Logging you in...';
+  setTimeout(()=>{
+    authScreen.style.display='none';
+    mainLayout.style.display='grid';
+    updateUserUI();
+    loadCartForUser();
+    render();
+  },500);
+}
+
+function loginUser(){
+  const id = loginIdentifier.value.trim();
+  const pw = loginPassword.value.trim();
+  if(!id || !pw){
+    authStatus.innerText='Please enter username/email and password.';
+    return;
+  }
+  const user = users.find(x=>(x.u===id || x.email===id) && x.p===pw);
+  if(user){
+    currentUser = user.u;
+    guestMode = false;
+    localStorage.setItem('currentUser',currentUser);
+    if(document.getElementById('rememberLogin').checked){
+      localStorage.setItem('rememberIdentifier',id);
+    }else{
+      localStorage.removeItem('rememberIdentifier');
+    }
+    authStatus.innerText='Login successful.';
+    setTimeout(()=>{
+      authScreen.style.display='none';
+      mainLayout.style.display='grid';
+      updateUserUI();
+      loadCartForUser();
+      render();
+    },400);
+  }else{
+    authStatus.innerText='Invalid credentials.';
+  }
+}
+
+function logoutUser(){
+  if(!currentUser && !guestMode) return;
+  currentUser = null;
+  guestMode = false;
+  localStorage.removeItem('currentUser');
+  cart = [];
+  updateCart();
+  updateUserUI();
+  alert('You have been logged out.');
+  authScreen.style.display='flex';
+  mainLayout.style.display='none';
+  showLogin();
+}
+
+/* PROFILE */
+function openProfile(){
+  if(!currentUser){
+    alert('Please log in to view your profile.');
+    return;
+  }
+  const user = users.find(u=>u.u===currentUser);
+  if(!user){
+    alert('User not found.');
+    return;
+  }
+  modal.style.display='block';
+  modalContent.innerHTML=`
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>My Profile</h2>
+    <p style="font-size:13px;color:#444;">View and update your account details.</p>
+    <label>Username</label>
+    <input value="${user.u}" disabled>
+    <label>Email</label>
+    <input id="profileEmail" value="${user.email}">
+    <label>Phone</label>
+    <input id="profilePhone" value="${user.phone}">
+    <h3 style="margin-top:15px;">Change Password</h3>
+    <input id="profileNewPass" type="password" placeholder="New password">
+    <input id="profileNewPass2" type="password" placeholder="Confirm new password">
+    <button onclick="saveProfile()">Save Changes</button>
+  `;
+}
+function saveProfile(){
+  if(!currentUser) return;
+  const user = users.find(u=>u.u===currentUser);
+  if(!user){alert('User not found.');return;}
+  const email = document.getElementById('profileEmail').value.trim();
+  const phone = document.getElementById('profilePhone').value.trim();
+  const p1 = document.getElementById('profileNewPass').value.trim();
+  const p2 = document.getElementById('profileNewPass2').value.trim();
+
+  if(!email || !phone){
+    alert('Email and phone cannot be empty.');
+    return;
+  }
+  user.email = email;
+  user.phone = phone;
+
+  if(p1 || p2){
+    if(p1!==p2){
+      alert('New passwords do not match.');
+      return;
+    }
+    user.p = p1;
+  }
+  localStorage.setItem('users',JSON.stringify(users));
+  alert('Profile updated successfully.');
+  closeModal();
+}
+
+/* ORDERS */
+function openOrders(){
+  if(!currentUser){
+    alert('Please log in to view your orders.');
+    return;
+  }
+  const orders = getOrdersForUser(currentUser);
+  modal.style.display='block';
+  if(orders.length===0){
+    modalContent.innerHTML=`
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <h2>My Orders</h2>
+      <p style="font-size:13px;color:#444;">You have no orders yet.</p>
+    `;
+    return;
+  }
+
+  let html = `
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>My Orders</h2>
+  `;
+  const steps = ['Ordered','Dispatched','Out for delivery','Delivered'];
+
+  orders.forEach((o,idx)=>{
+    html += `
+      <div style="border:1px solid #eee;border-radius:8px;padding:10px;margin-bottom:10px;font-size:13px;">
+        <strong>Order ID:</strong> ${o.id}<br>
+        <strong>Tracking ID:</strong> ${o.tracking}<br>
+        <strong>Total:</strong> £${o.total}<br>
+        <strong>Placed:</strong> ${o.date}<br>
+        <div class="order-status-bar">
+          ${steps.map(s=>`<span class="order-step ${s===o.status?'active':''}">${s}</span>`).join('')}
+        </div>
+        <label>Status</label>
+        <select onchange="updateOrderStatus(${idx}, this.value)">
+          ${steps.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <label style="margin-top:6px;display:block;">Delivery instructions</label>
+        <textarea id="orderInstr${idx}" style="width:100%;min-height:50px;">${o.instructions||''}</textarea>
+        <button style="margin-top:6px;" onclick="saveOrderInstructions(${idx})">Save Instructions</button>
+      </div>
+    `;
+  });
+
+  modalContent.innerHTML = html;
+}
+function updateOrderStatus(index,newStatus){
+  if(!currentUser) return;
+  const orders = getOrdersForUser(currentUser);
+  if(!orders[index]) return;
+  orders[index].status = newStatus;
+  saveOrdersForUser(currentUser,orders);
+  addNotification(currentUser,`Order ${orders[index].id} status updated to "${newStatus}".`);
+  openOrders();
+}
+function saveOrderInstructions(index){
+  if(!currentUser) return;
+  const orders = getOrdersForUser(currentUser);
+  if(!orders[index]) return;
+  const val = document.getElementById('orderInstr'+index).value;
+  orders[index].instructions = val;
+  saveOrdersForUser(currentUser,orders);
+  addNotification(currentUser,`Delivery instructions updated for order ${orders[index].id}.`);
+  alert('Delivery instructions saved.');
+}
+
+/* NOTIFICATIONS */
+function openNotifications(){
+  if(!currentUser){
+    alert('Please log in to view notifications.');
+    return;
+  }
+  const notes = getNotificationsForUser(currentUser);
+  modal.style.display='block';
+  if(notes.length===0){
+    modalContent.innerHTML=`
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <h2>Notifications</h2>
+      <p style="font-size:13px;color:#444;">No notifications yet.</p>
+    `;
+    return;
+  }
+  let html = `
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>Notifications</h2>
+    <ul style="list-style:none;padding-left:0;font-size:13px;">
+  `;
+  notes.forEach(n=>{
+    html += `<li style="border-bottom:1px solid #eee;padding:6px 0;">
+      <strong>${n.time}</strong><br>${n.message}
+    </li>`;
+  });
+  html += `</ul>`;
+  modalContent.innerHTML = html;
+}
+
+/* FILTERS + RENDER */
+function applyFilters(){
+  searchTerm = document.getElementById('searchInput').value.toLowerCase();
+  render();
+}
+function setCategory(cat,btn){
+  activeCategory = cat;
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function matchesSearch(text){
+  if(!searchTerm) return true;
+  return text.toLowerCase().includes(searchTerm);
+}
+
+function render(){
+  const productsEl = document.getElementById('products');
+  productsEl.innerHTML='';
+
+  products.forEach((p,i)=>{
+    const cat = productCategories[i] || 'other';
+    if(activeCategory!=='all' && activeCategory!==cat) return;
+    const searchable = (p.name+' '+p.desc).toLowerCase();
+    if(!matchesSearch(searchable)) return;
+
+    productsEl.innerHTML+=`
+    <div class="card">
+      <img src="${p.images[p.colors[0]]}">
+      <h3>${p.name}</h3>
+      <p>£${p.price}</p>
+      <button onclick="viewProduct(${i})">View</button>
+    </div>`;
+  });
+
+  const shoesAllowed = (activeCategory==='all' || activeCategory==='shoes');
+  if(shoesAllowed && matchesSearch('shoes sneaker trainers')){
+    productsEl.innerHTML+=`
+    <div class="card">
+      <img src="${shoes[0].img}">
+      <h3>Shoes</h3>
+      <button onclick="viewShoes()">View</button>
+    </div>`;
+  }
+}
+
+/* MODAL + PRODUCT VIEW */
+function closeModal(){modal.style.display='none'}
+
+function viewProduct(i){
+  let p = products[i];
+  modal.style.display = 'block';
+
+  let longDesc = detailedDescriptions[p.name] || p.desc;
+  const canBuy = !!currentUser && !guestMode;
+
+  modalContent.innerHTML = `
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>${p.name}</h2>
+    <img id="productImg" src="${p.images[p.colors[0]]}" width="220" style="border-radius:8px;">
+    <p style="font-size:14px;color:#444;">${longDesc}</p>
+    <p><strong>£${p.price}</strong></p>
+
+    <label>Size</label>
+    <select id="sizeSel">${p.sizes.map(s=>`<option>${s}</option>`)}</select>
+
+    <label>Color</label>
+    <select id="colSel" onchange="changeImage(${i})">
+      ${p.colors.map(c=>`<option>${c}</option>`)}
+    </select>
+
+    <label>Quantity</label>
+    <input id="qtySel" type="number" min="1" value="1">
+
+    <button ${canBuy?'':'disabled'} onclick="addProduct(${i})">${canBuy?'Add to Cart':'Login to buy'}</button>
+  `;
+}
+function changeImage(i){
+  document.getElementById('productImg').src=products[i].images[document.getElementById('colSel').value];
+}
+
+function viewShoes(){
+  modal.style.display='block';
+  modalContent.innerHTML=`
+  <button class="close-btn" onclick="closeModal()">×</button>
+  <h2>Shoe Brands</h2>
+  ${shoes.map((b,i)=>`<button onclick="viewBrand(${i})">${b.brand}</button>`).join('')}
+  `;
+}
+function viewBrand(i){
+  let b=shoes[i];
+  const canBuy = !!currentUser && !guestMode;
+  modalContent.innerHTML=`
+  <button class="close-btn" onclick="closeModal()">×</button>
+  <h2>${b.brand}</h2>
+  ${b.items.map((p,idx)=>`
+  <div style="border:1px solid #eee;border-radius:8px;padding:10px;margin-bottom:10px;text-align:left">
+    <img src="${p.img}" width="120" style="border-radius:6px;">
+    <h3>${p.name}</h3>
+    <p>£${p.price}</p>
+    <label>Size</label>
+    <select id="size${i}${idx}">${p.sizes.map(s=>`<option>${s}</option>`)}</select>
+    <label>Quantity</label>
+    <input id="qty${i}${idx}" type="number" min="1" value="1" style="width:80px;">
+    <button ${canBuy?'':'disabled'} onclick="addShoe(${i},${idx})">${canBuy?'Add to Cart':'Login to buy'}</button>
+  </div>`).join('')}
+  `;
+}
+
+function ensureLoggedInToBuy(){
+  if(!currentUser || guestMode){
+    alert('Please log in or register to buy products.');
+    authScreen.style.display='flex';
+    mainLayout.style.display='none';
+    showLogin();
+    return false;
+  }
+  return true;
+}
+
+function addProduct(i){
+  if(!ensureLoggedInToBuy()) return;
+  const p = products[i];
+  const size = document.getElementById('sizeSel').value;
+  const color = document.getElementById('colSel').value;
+  const qty = Math.max(1, parseInt(document.getElementById('qtySel').value)||1);
+
+  let existing = cart.find(item=>item.type==='product' && item.index===i && item.size===size && item.color===color);
+  if(existing){
+    existing.qty += qty;
+  }else{
+    cart.push({type:'product',index:i,name:p.name,price:p.price,size,color,qty});
+  }
+  updateCart();
+  closeModal();
+}
+function addShoe(i,j){
+  if(!ensureLoggedInToBuy()) return;
+  const p = shoes[i].items[j];
+  const sizeSel = document.getElementById('size'+i+''+j);
+  const qtyInput = document.getElementById('qty'+i+''+j);
+  const size = sizeSel.value;
+  const qty = Math.max(1, parseInt(qtyInput.value)||1);
+
+  let existing = cart.find(item=>item.type==='shoe' && item.brandIndex===i && item.itemIndex===j && item.size===size);
+  if(existing){
+    existing.qty += qty;
+  }else{
+    cart.push({type:'shoe',brandIndex:i,itemIndex:j,name:p.name,price:p.price,size,qty});
+  }
+  updateCart();
+}
+function removeCartItem(idx){
+  cart.splice(idx,1);
+  updateCart();
+}
+function updateCart(){
+  const cartItemsEl = document.getElementById('cartItems');
+  cartItemsEl.innerHTML='';
+  let t=0;
+  cart.forEach((c,idx)=>{
+    t+=c.price * c.qty;
+    const metaParts = [];
+    if(c.size) metaParts.push('Size: '+c.size);
+    if(c.color) metaParts.push('Color: '+c.color);
+    metaParts.push('Qty: '+c.qty);
+    const meta = metaParts.join(' | ');
+
+    cartItemsEl.innerHTML+=`
+      <li>
+        <div class="cart-main">
+          <div>${c.name}</div>
+          <div class="cart-meta">${meta}</div>
+        </div>
+        <button class="cart-remove" onclick="removeCartItem(${idx})">X</button>
+      </li>`;
+  });
+  document.getElementById('total').innerText=t;
+  saveCartForUser();
+}
+function clearCart(){
+  cart=[];
+  updateCart();
+}
+
+function openCartModal(){
+  if(cart.length===0){
+    alert('Your cart is empty.');
+    return;
+  }
+  modal.style.display = 'block';
+  let itemsHtml = '';
+  cart.forEach((c,idx)=>{
+    const metaParts = [];
+    if(c.size) metaParts.push('Size: '+c.size);
+    if(c.color) metaParts.push('Color: '+c.color);
+    metaParts.push('Qty: '+c.qty);
+    const meta = metaParts.join(' | ');
+    itemsHtml += `
+      <li>
+        <div class="cart-main">
+          <div>${c.name}</div>
+          <div class="cart-meta">${meta}</div>
+        </div>
+        <button class="cart-remove" onclick="removeCartItem(${idx});openCartModal();">X</button>
+      </li>`;
+  });
+
+  const canCheckout = !!currentUser && !guestMode;
+
+  modalContent.innerHTML = `
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>Your Cart</h2>
+    <ul style="list-style:none;padding-left:0;margin:0 0 10px;">${itemsHtml}</ul>
+    <p style="font-weight:bold;">Total: £${document.getElementById('total').innerText}</p>
+    <button onclick="clearCart();openCartModal();">Clear Cart</button>
+    <button ${canCheckout?'':'disabled'} onclick="checkout()">${canCheckout?'Proceed to Checkout':'Login to checkout'}</button>
+  `;
+}
+
+/* PAYMENT (Option B – modern e‑commerce) */
+function checkout(){
+  if(!ensureLoggedInToBuy()) return;
+  if(cart.length===0){
+    alert('Cart is empty');
+    return;
+  }
+
+  const total = Number(document.getElementById('total').innerText)||0;
+
+  let summaryItems = '';
+  cart.forEach(c=>{
+    summaryItems += `
+      <li>
+        <span>${c.name} (${c.size || ''} ${c.color || ''}) x${c.qty}</span>
+        <span>£${c.price * c.qty}</span>
+      </li>
+    `;
+  });
+
+  const delivery = total > 80 ? 0 : 4.99;
+  const grandTotal = (total + delivery).toFixed(2);
+
+  modal.style.display = 'block';
+  modalContent.innerHTML = `
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>Checkout</h2>
+    <div class="checkout-layout">
+      <div class="checkout-section">
+        <h3>Payment method</h3>
+        <div class="payment-methods">
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="card">
+            <span class="icon">💳</span>
+            <span class="label">Debit / Credit Card</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="apple">
+            <span class="icon">🍎</span>
+            <span class="label">Apple Pay</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="paypal">
+            <span class="icon">🅿️</span>
+            <span class="label">PayPal</span>
+          </label>
+        </div>
+        <div id="paymentDetails"></div>
+      </div>
+      <div class="checkout-section">
+        <h3>Order summary</h3>
+        <ul class="order-summary-list">
+          ${summaryItems}
+        </ul>
+        <div class="order-summary-list">
+          <li><span>Subtotal</span><span>£${total.toFixed(2)}</span></li>
+          <li><span>Delivery</span><span>${delivery===0?'Free':'£'+delivery.toFixed(2)}</span></li>
+        </div>
+        <div class="order-summary-total">
+          <span>Total</span><span>£${grandTotal}</span>
+        </div>
+        <button style="margin-top:10px;" onclick="confirmPayment()">Pay £${grandTotal}</button>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('input[name="payMethod"]').forEach(r=>{
+    r.addEventListener('change',onPaymentMethodChange);
+  });
+}
+function onPaymentMethodChange(e){
+  const method = e.target.value;
+  const details = document.getElementById('paymentDetails');
+  if(method==='card'){
+    details.innerHTML = `
+      <div class="payment-card-fields">
+        <label>Cardholder Name</label>
+        <input id="cardName" placeholder="Name on card">
+        <label>Card Number</label>
+        <input id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+        <div class="payment-card-row">
+          <div>
+            <label>Expiry Date</label>
+            <input id="cardExpiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+          </div>
+          <div>
+            <label>CVC</label>
+            <input id="cardCvc" placeholder="123" maxlength="4">
+          </div>
+        </div>
+        <small>We do not store your card details. This is a demo checkout.</small>
+      </div>
+    `;
+  }else if(method==='apple'){
+    details.innerHTML = `<p style="font-size:13px;color:#444;margin-top:8px;">On a real site, Apple Pay would open here.</p>`;
+  }else if(method==='paypal'){
+    details.innerHTML = `<p style="font-size:13px;color:#444;margin-top:8px;">On a real site, PayPal would open here.</p>`;
+  }
+}
+function formatCardNumber(input){
+  let v = input.value.replace(/\D/g,'').slice(0,16);
+  let parts = [];
+  for(let i=0;i<v.length;i+=4){
+    parts.push(v.slice(i,i+4));
+  }
+  input.value = parts.join(' ');
+}
+function formatExpiry(input){
+  let v = input.value.replace(/\D/g,'').slice(0,4);
+  if(v.length>=3){
+    input.value = v.slice(0,2)+'/'+v.slice(2);
+  }else{
+    input.value = v;
+  }
+}
+function confirmPayment(){
+  const method = document.querySelector('input[name="payMethod"]:checked');
+  if(!method){
+    alert('Please select a payment method.');
+    return;
+  }
+  if(method.value==='card'){
+    const name = document.getElementById('cardName')?.value.trim();
+    const number = document.getElementById('cardNumber')?.value.replace(/\s+/g,'');
+    const expiry = document.getElementById('cardExpiry')?.value.trim();
+    const cvc = document.getElementById('cardCvc')?.value.trim();
+    if(!name || !number || !expiry || !cvc){
+      alert('Please fill in all card details.');
+      return;
+    }
+    if(number.length < 12){
+      alert('Card number looks too short.');
+      return;
+    }
+  }
+
+  if(currentUser){
+    const total = Number(document.getElementById('total').innerText)||0;
+    const orders = getOrdersForUser(currentUser);
+    const orderId = 'ORD' + Date.now();
+    const trackingId = 'UK' + Math.floor(100000000 + Math.random()*900000000);
+    const order = {
+      id:orderId,
+      tracking:trackingId,
+      total:total,
+      date:new Date().toLocaleString(),
+      status:'Dispatched',
+      instructions:''
+    };
+    orders.unshift(order);
+    saveOrdersForUser(currentUser,orders);
+    addNotification(currentUser,`Order ${orderId} placed. Tracking ID: ${trackingId}.`);
+  }
+
+  alert('Payment successful via ' + method.value + '. Thank you for your order!');
+  cart = [];
+  updateCart();
+  closeModal();
+}
+
+/* CART PERSISTENCE */
+function cartKey(){
+  return currentUser ? 'cart_'+currentUser : null;
+}
+function saveCartForUser(){
+  const key = cartKey();
+  if(!key) return;
+  localStorage.setItem(key, JSON.stringify(cart));
+}
+function loadCartForUser(){
+  const key = cartKey();
+  if(!key) return;
+  const stored = localStorage.getItem(key);
+  cart = stored ? JSON.parse(stored) : [];
+  updateCart();
+}
+
+/* FOOTER PAGES */
+function openFooterPage(type){
+  modal.style.display='block';
+  let title='', body='';
+  if(type==='faq'){
+    title='FAQ';
+    body=`
+      <p><strong>How long does shipping take?</strong><br>UK orders typically arrive within 3–5 working days.</p>
+      <p><strong>Can I change my order?</strong><br>Contact us within 2 hours of placing your order and we will do our best.</p>
+      <p><strong>Do you ship internationally?</strong><br>Yes, selected countries in Europe and North America.</p>
+    `;
+  }else if(type==='returns'){
+    title='Returns & Exchanges';
+    body=`
+      <p>Items can be returned within 30 days of delivery in unworn condition with original tags attached.</p>
+      <p>Refunds are processed to the original payment method within 5–7 working days after inspection.</p>
+      <p>Exchanges are subject to stock availability at the time we receive your return.</p>
+    `;
+  }else if(type==='shipping'){
+    title='Shipping Information';
+    body=`
+      <p>Standard UK shipping: 3–5 working days.</p>
+      <p>Express UK shipping: 1–2 working days.</p>
+      <p>International shipping times vary by destination and will be shown at checkout.</p>
+    `;
+  }else if(type==='company'){
+    title='Company Info';
+    body=`
+      <p>Urban Fashion Store was founded in 2025 by two friends, <strong>Bimal Bagale</strong> and <strong>Ritesh Rana Magar</strong>, who started building a fashion platform while they were still teenagers.</p>
+      <p>Their vision was to blend streetwear, classic tailoring, and everyday essentials into a single online destination that feels curated, modern, and accessible.</p>
+      <p>From a small idea shared between friends, Urban Fashion Store has grown into a digital-first brand focused on quality, fit, and a clean shopping experience.</p>
+    `;
+  }else if(type==='privacy'){
+    title='Privacy Policy';
+    body=`
+      <p>We collect only the information necessary to process your orders and improve our services, such as your contact details and order history.</p>
+      <p>Your data is never sold to third parties. It is used solely for order processing, customer support, and analytics.</p>
+      <p>You can request access, correction, or deletion of your personal data by contacting our support team.</p>
+    `;
+  }else if(type==='terms'){
+    title='Terms & Conditions';
+    body=`
+      <p>By using this website, you agree to our terms regarding orders, payments, returns, and acceptable use of the site.</p>
+      <p>Prices and product availability are subject to change without notice. Orders are confirmed only after payment is successfully processed.</p>
+      <p>Misuse of the site, including fraudulent activity, may result in account suspension.</p>
+    `;
+  }else if(type==='cookies'){
+    title='Cookie Policy';
+    body=`
+      <p>We use cookies to remember your preferences, keep items in your cart, and understand how our site is used.</p>
+      <p>You can manage or disable cookies in your browser settings, but some features may not function correctly without them.</p>
+      <p>By continuing to browse the site, you consent to our use of cookies as described here.</p>
+    `;
+  }
+  modalContent.innerHTML=`
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2>${title}</h2>
+    <div style="font-size:13px;color:#444;">${body}</div>
+  `;
+}
+
+/* GLOBAL MODAL CLICK */
+window.onclick=e=>{
+  if(e.target===modal) modal.style.display='none';
+};
+
+/* ON LOAD */
+window.onload = function(){
+  updateUserUI();
+
+  const remembered = localStorage.getItem('rememberIdentifier');
+  if(remembered){
+    const loginField = document.getElementById('loginIdentifier');
+    if(loginField){
+      loginField.value = remembered;
+      document.getElementById('rememberLogin').checked = true;
+    }
+  }
+
+  if(currentUser){
+    authScreen.style.display='none';
+    mainLayout.style.display='grid';
+    loadCartForUser();
+    render();
+  }else{
+    authScreen.style.display='flex';
+    mainLayout.style.display='none';
+  }
+};
+</script>
+
+</body>
+</html>
